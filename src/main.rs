@@ -1,39 +1,14 @@
-use std::cmp::Ordering;
-use std::io;
-
-use rand::Rng;
-
 fn main() {
-    println!("Guess the number!");
+    let x = 5;
+    println!("The value of x is: {x}");
+    let x = x + 6;
+    println!("The value of x is: {x}");
 
-    let secret_number = rand::rng().random_range(1..=100);
-    
-    loop {
-        println!("Please input your guess.");
+    let spaces = "   ";
+    let spaces = spaces.len();
 
-        let mut guess = String::new();
+    println!("The value of spaces is: {spaces}");
 
-        io::stdin()
-            .read_line(&mut guess)
-            .expect("Failed to read line");
-
-        let guess: u32 = match guess.trim().parse() {
-            Ok(num) => num,
-            Err(_) => {
-                println!("Please input a number!");
-                continue;
-            }
-        };
-
-        println!("You guessed: {guess}");
-
-        match guess.cmp(&secret_number) {
-            Ordering::Less => println!("Too small!"),
-            Ordering::Equal => {
-                println!("You win!");
-                break;
-            }
-            Ordering::Greater => println!("Too big!"),
-        }
-    }
+    // let mut spaces = "   ";
+    // spaces = spaces.len(); Err: mismatched types
 }
